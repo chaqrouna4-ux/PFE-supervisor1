@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Choix Encadrant PFE | LST GI 2025/2026</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #eef2fc 0%, #e0e8f5 100%);
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+      padding: 2rem 1.5rem;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .form-card {
+      max-width: 680px;
+      width: 100%;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 2rem;
+      box-shadow: 0 20px 40px -12px rgba(0, 20, 50, 0.15);
+      transition: transform 0.25s ease, box-shadow 0.3s ease;
+      overflow: hidden;
+      border: 1px solid rgba(66, 153, 225, 0.2);
+    }
+
+    .form-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 28px 48px -16px rgba(0, 79, 158, 0.25);
+    }
+
+    .card-header {
+      background: linear-gradient(135deg, #0a2b5e 0%, #1a4a8b 100%);
+      padding: 1.8rem 2rem;
+      text-align: center;
+    }
+
+    .card-header h1 {
+      font-size: 1.65rem;
+      font-weight: 600;
+      color: white;
+      margin: 0;
+    }
+
+    .card-header p {
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.9rem;
+      margin-top: 0.6rem;
+    }
+
+    .form-content {
+      padding: 2rem 2rem 1.8rem;
+    }
+
+    .input-group {
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .input-group label {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #1e3a6b;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .required-star {
+      color: #e53e3e;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      font-size: 1rem;
+      font-family: 'Inter', sans-serif;
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 1rem;
+      transition: all 0.2s ease;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: #2c7be5;
+      box-shadow: 0 0 0 4px rgba(44, 123, 229, 0.15);
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: linear-gradient(105deg, #0f3b7a, #1e5ab5);
+      border: none;
+      padding: 1rem;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: white;
+      border-radius: 2rem;
+      margin-top: 0.8rem;
+      cursor: pointer;
+      transition: all 0.25s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(105deg, #0a2f64, #1661c4);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .success-area {
+      margin-top: 1.5rem;
+    }
+
+    .alert-success {
+      background: #e6f9ed;
+      border-left: 5px solid #2b9348;
+      padding: 1rem;
+      border-radius: 1.2rem;
+      color: #1a6e3b;
+      margin-bottom: 1rem;
+      animation: fadeSlideUp 0.35s ease;
+    }
+
+    .alert-error {
+      background: #fee2e2;
+      border-left: 5px solid #dc2626;
+      padding: 1rem;
+      border-radius: 1.2rem;
+      color: #991b1b;
+      margin-bottom: 1rem;
+      animation: fadeSlideUp 0.35s ease;
+    }
+
+    .selected-supervisor-card {
+      background: #f0f5ff;
+      border-radius: 1.2rem;
+      padding: 1rem 1.4rem;
+      border: 1px solid #cddff7;
+      animation: fadeSlideUp 0.4s ease;
+    }
+
+    .selected-supervisor-card h4 {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: #2c5f9a;
+      margin-bottom: 0.4rem;
+    }
+
+    .selected-supervisor-card p {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #0a2b5e;
+    }
+
+    .badge-supervisor {
+      background: #ffffff;
+      padding: 0.2rem 0.8rem;
+      border-radius: 2rem;
+      font-size: 0.8rem;
+      margin-left: 10px;
+    }
+
+    .error-message {
+      color: #dc2626;
+      font-size: 0.75rem;
+      margin-top: 0.4rem;
+    }
+
+    input.error-input, select.error-input {
+      border-color: #f87171;
+      background-color: #fff5f5;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 0.6s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 1rem; }
+      .form-content { padding: 1.5rem; }
+      .card-header h1 { font-size: 1.35rem; }
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.7rem;
+      color: #5f7f9e;
+      margin-top: 1.2rem;
+      padding-top: 1rem;
+      border-top: 1px solid #eef2f9;
+    }
+  </style>
+</head>
+<body>
+
+<div class="form-card">
+  <div class="card-header">
+    <h1>📋 Choix Encadrant PFE</h1>
+    <p>LST GI — Année universitaire 2025/2026</p>
+  </div>
+  <div class="form-content">
+    <div class="input-group">
+      <label><span>📘 Code Apogée</span><span class="required-star">*</span></label>
+      <input type="text" id="apogee" placeholder="ex: 22012345">
+      <div class="error-message" id="apogeeError"></div>
+    </div>
+
+    <div class="input-group">
+      <label><span>👤 Nom</span><span class="required-star">*</span></label>
+      <input type="text" id="nom" placeholder="Nom de famille">
+      <div class="error-message" id="nomError"></div>
+    </div>
+
+    <div class="input-group">
+      <label><span>✍️ Prénom</span><span class="required-star">*</span></label>
+      <input type="text" id="prenom" placeholder="Prénom">
+      <div class="error-message" id="prenomError"></div>
+    </div>
+
+    <div class="input-group">
+      <label><span>🎓 Encadrant pédagogique</span><span class="required-star">*</span></label>
+      <select id="supervisor">
+        <option value="" disabled selected>— Sélectionnez un encadrant —</option>
+        <option value="Pr. Mohamed HANINI">Pr. Mohamed HANINI</option>
+        <option value="Pr. Haitam ETTAZI">Pr. Haitam ETTAZI</option>
+        <option value="Pr. Imane LMATI">Pr. Imane LMATI</option>
+        <option value="Pr. Chaimae AZROUMAHLI">Pr. Chaimae AZROUMAHLI</option>
+        <option value="Pr. Fatima Ezzahraa BENBOUAZZA">Pr. Fatima Ezzahraa BENBOUAZZA</option>
+        <option value="Pr. Nabil LAACHFOUBI">Pr. Nabil LAACHFOUBI</option>
+        <option value="Pr. Loubna HAMAMI">Pr. Loubna HAMAMI</option>
+        <option value="Pr. Doha MALKI">Pr. Doha MALKI</option>
+        <option value="Pr. Taoufiq GADI">Pr. Taoufiq GADI</option>
+        <option value="Pr. Amine BENMAKHLOUF">Pr. Amine BENMAKHLOUF</option>
+        <option value="Pr. Abderrahim MARZOUK">Pr. Abderrahim MARZOUK</option>
+        <option value="Pr. Sara AREZKI">Pr. Sara AREZKI</option>
+        <option value="Pr. Taoufiq FOUAD">Pr. Taoufiq FOUAD</option>
+        <option value="Pr. Hicham BEN ALLA">Pr. Hicham BEN ALLA</option>
+        <option value="Pr. Soukiana MIHI">Pr. Soukiana MIHI</option>
+        <option value="Pr. Abdellah EZZATI">Pr. Abdellah EZZATI</option>
+        <option value="Pr. Amina OUATIQ">Pr. Amina OUATIQ</option>
+        <option value="Pr. Said EL KAFHALI">Pr. Said EL KAFHALI</option>
+        <option value="Pr. Mohamed LOUZAR">Pr. Mohamed LOUZAR</option>
+        <option value="Pr. Nassereddine BOUCHAIB">Pr. Nassereddine BOUCHAIB</option>
+      </select>
+      <div class="error-message" id="supervisorError"></div>
+    </div>
+
+    <button class="submit-btn" id="submitBtn">📌 Enregistrer mon choix <span>→</span></button>
+    <div class="success-area" id="messageArea"></div>
+    <div class="footer-note">🔒 Données envoyées à Baserow · Formulaire sécurisé</div>
+  </div>
+</div>
+
+<script>
+  // ========== CONFIGURATION BASEROW ==========
+  const BASEROW_API_TOKEN = "PeiXgNl27VESwlGbLATjRFeXLvP42jLd";
+  const BASEROW_TABLE_ID = "904997";
+  const BASEROW_API_URL = `https://api.baserow.io/api/database/rows/table/${BASEROW_TABLE_ID}/?user_field_names=true`;
+  // ===========================================
+
+  const apogeeInput = document.getElementById('apogee');
+  const nomInput = document.getElementById('nom');
+  const prenomInput = document.getElementById('prenom');
+  const supervisorSelect = document.getElementById('supervisor');
+  const submitBtn = document.getElementById('submitBtn');
+  const messageArea = document.getElementById('messageArea');
+
+  const apogeeError = document.getElementById('apogeeError');
+  const nomError = document.getElementById('nomError');
+  const prenomError = document.getElementById('prenomError');
+  const supervisorError = document.getElementById('supervisorError');
+
+  function clearErrors() {
+    apogeeError.innerHTML = '';
+    nomError.innerHTML = '';
+    prenomError.innerHTML = '';
+    supervisorError.innerHTML = '';
+    [apogeeInput, nomInput, prenomInput, supervisorSelect].forEach(field => {
+      field.classList.remove('error-input');
+    });
+  }
+
+  function setError(element, errorSpan, message) {
+    errorSpan.innerHTML = message ? `⚠️ ${message}` : '';
+    if (message) element.classList.add('error-input');
+    else element.classList.remove('error-input');
+  }
+
+  function validateForm() {
+    let isValid = true;
+    clearErrors();
+
+    const apogeeVal = apogeeInput.value.trim();
+    if (!apogeeVal) {
+      setError(apogeeInput, apogeeError, 'Le code Apogée est requis');
+      isValid = false;
+    } else if (!/^[0-9A-Za-z]{5,12}$/.test(apogeeVal)) {
+      setError(apogeeInput, apogeeError, 'Format invalide (5-12 caractères)');
+      isValid = false;
+    }
+
+    const nomVal = nomInput.value.trim();
+    if (!nomVal) {
+      setError(nomInput, nomError, 'Le nom est obligatoire');
+      isValid = false;
+    } else if (nomVal.length < 2) {
+      setError(nomInput, nomError, 'Nom trop court');
+      isValid = false;
+    }
+
+    const prenomVal = prenomInput.value.trim();
+    if (!prenomVal) {
+      setError(prenomInput, prenomError, 'Le prénom est obligatoire');
+      isValid = false;
+    } else if (prenomVal.length < 2) {
+      setError(prenomInput, prenomError, 'Prénom trop court');
+      isValid = false;
+    }
+
+    const supervisorVal = supervisorSelect.value;
+    if (!supervisorVal) {
+      setError(supervisorSelect, supervisorError, 'Sélectionnez un encadrant');
+      isValid = false;
+    }
+
+    return isValid;
+  }
+
+  function showMessage(type, text, supervisorData = null) {
+    messageArea.innerHTML = '';
+    
+    if (type === 'success') {
+      const successDiv = document.createElement('div');
+      successDiv.className = 'alert-success';
+      successDiv.innerHTML = `<div style="display: flex; align-items: center; gap: 8px;"><span>✅</span> <span><strong>${text}</strong></span></div>`;
+      messageArea.appendChild(successDiv);
+      
+      if (supervisorData) {
+        const card = document.createElement('div');
+        card.className = 'selected-supervisor-card';
+        card.innerHTML = `
+          <h4>📌 Encadrant PFE attribué</h4>
+          <p>${escapeHtml(supervisorData.supervisor)} <span class="badge-supervisor">Directeur de mémoire</span></p>
+          <div style="margin-top: 10px; font-size:0.8rem; color:#2c5282;">👨‍🎓 ${escapeHtml(supervisorData.nom)} ${escapeHtml(supervisorData.prenom)} · Apogée: ${escapeHtml(supervisorData.apogee)}</div>
+        `;
+        messageArea.appendChild(card);
+      }
+    } else {
+      const errorDiv = document.createElement('div');
+      errorDiv.className = 'alert-error';
+      errorDiv.innerHTML = `<div style="display: flex; align-items: center; gap: 8px;"><span>❌</span> <span><strong>${text}</strong></span></div>`;
+      messageArea.appendChild(errorDiv);
+    }
+    
+    messageArea.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function escapeHtml(str) {
+    if (!str) return '';
+    return str.replace(/[&<>]/g, function(m) {
+      if (m === '&') return '&amp;';
+      if (m === '<') return '&lt;';
+      if (m === '>') return '&gt;';
+      return m;
+    });
+  }
+
+  async function sendToBaserow(data) {
+    const payload = {
+      Apogee: data.apogee,
+      Nom: data.nom,
+      Prenom: data.prenom,
+      Encadrant: data.supervisor,
+      Date_inscription: new Date().toISOString()
+    };
+
+    const response = await fetch(BASEROW_API_URL, {
+      method: 'POST',
+      headers: {
+        'Authorization': `Token ${BASEROW_API_TOKEN}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(payload)
+    });
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      throw new Error(`Erreur ${response.status}: ${errorText}`);
+    }
+
+    return await response.json();
+  }
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    
+    if (!validateForm()) return;
+
+    const studentData = {
+      apogee: apogeeInput.value.trim(),
+      nom: nomInput.value.trim(),
+      prenom: prenomInput.value.trim(),
+      supervisor: supervisorSelect.value
+    };
+
+    submitBtn.disabled = true;
+    const originalText = submitBtn.innerHTML;
+    submitBtn.innerHTML = '<span class="spinner"></span> Envoi en cours...';
+
+    try {
+      await sendToBaserow(studentData);
+      showMessage('success', 'Demande enregistrée avec succès !', studentData);
+      
+      // Optionnel: vider le formulaire après succès
+      // apogeeInput.value = '';
+      // nomInput.value = '';
+      // prenomInput.value = '';
+      // supervisorSelect.value = '';
+      
+    } catch (error) {
+      console.error('Erreur:', error);
+      showMessage('error', `Erreur d'enregistrement: ${error.message}`);
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalText;
+    }
+  }
+
+  submitBtn.addEventListener('click', handleSubmit);
+  
+  // Animation d'entrée
+  document.querySelector('.form-card').style.animation = 'fadeSlideUp 0.5s ease';
+</script>
+</body>
+</html>
